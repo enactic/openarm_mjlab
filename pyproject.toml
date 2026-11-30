@@ -26,7 +26,7 @@ requires-python = ">=3.11,<3.15"
 # pinned because 0.0.17 needs mujoco-core>=4.0.1, whose library replaces the
 # one mujoco 3.11.0 loads.
 dependencies = [
-  "openarm-mujoco==2.3.0",
+  "openarm-mujoco==3.0.0",
   "mjlab==1.6.0",
   "mjviser==0.0.14",
 ]

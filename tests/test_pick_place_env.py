@@ -23,6 +23,7 @@ import torch
 
 import openarm_mjlab.tasks  # noqa: F401  # Registers tasks.
 from mjlab.tasks.registry import list_tasks, load_env_cfg
+from openarm_mjlab.openarm_cell import TABLE_TOP_Z
 
 OBS_DIM = 9 + 9 + 3 + 3 + 1 + 8  # joint_pos, joint_vel, ee_to_cube, cube_to_tray,
 # pinch, actions
@@ -46,7 +47,7 @@ def env():
 def test_scene_entities_placed(env):
     tray_pos = env.scene["tray"].data.root_link_pos_w[0]
     torch.testing.assert_close(
-        tray_pos, torch.tensor([0.47, 0.15, 1.005]), atol=1e-5, rtol=0.0
+        tray_pos, torch.tensor([0.47, 0.15, TABLE_TOP_Z]), atol=1e-5, rtol=0.0
     )
 
 
