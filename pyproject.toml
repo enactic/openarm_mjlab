@@ -19,11 +19,16 @@ authors = [{ name = "Enactic, Inc." }]
 description = "PPO manipulation tasks for the OpenArm bimanual robot on mjlab"
 license = { text = "Apache-2.0" }
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11,<3.15"
 
+# Pinned to the versions the tasks were developed and tested with. mujoco and
+# mujoco-warp follow mjlab (~=3.11.0). mjviser, a dependency of mjlab, is
+# pinned because 0.0.17 needs mujoco-core>=4.0.1, whose library replaces the
+# one mujoco 3.11.0 loads.
 dependencies = [
-  "openarm-mujoco",
-  "mjlab>=1.5.0",
+  "openarm-mujoco==2.3.0",
+  "mjlab==1.6.0",
+  "mjviser==0.0.14",
 ]
 
 [project.urls]
