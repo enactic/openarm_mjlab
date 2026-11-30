@@ -33,7 +33,7 @@ EXPECTED_ACTUATORS = [f"left_joint{i}_ctrl" for i in range(1, 8)] + [
     "left_finger1_ctrl"
 ]
 RIGHT_FINGERTIP_GEOMS = [
-    f"finger_{k}_right_collision_{i:02d}" for k in ("inner", "outer") for i in range(4)
+    f"finger_{k}_right_collision_{i:02d}" for k in ("inner", "outer") for i in range(5)
 ]
 
 
