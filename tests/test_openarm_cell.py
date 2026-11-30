@@ -37,8 +37,15 @@ RIGHT_FINGERTIP_GEOMS = [
 ]
 
 
-def test_grasp_site_at_fingertip_centroid():
-    """The grasp site must sit at the fingertip centroid with the jaw closed.
+# Grasp site minus the centroid of the pad geoms (_00 to _02) with the jaw
+# closed, in the openarm_left_ee_base_link frame. The site value is the
+# centroid of the 8 fingertip geoms in openarm-mujoco 2.3.0; 3.0.0 splits the
+# finger-base geom in two, so the check uses the pads, which did not move.
+GRASP_SITE_FROM_PADS = (-0.00507, 0.0, 0.01311)
+
+
+def test_grasp_site_keeps_its_offset_from_the_pads():
+    """The grasp site must keep its place relative to the closed pads.
 
     The site is a fixed point in the wrist frame marking where a grasped cube
     sits, so it is anchored to the closed jaw (finger qpos 0), not to the open
@@ -49,13 +56,20 @@ def test_grasp_site_at_fingertip_centroid():
     data.qpos[model.joint("openarm_left_joint4").qposadr[0]] = LEFT_JOINT4_HOME
     mujoco.mj_forward(model, data)
 
-    fingertip_geoms = [
+    hand = data.body("openarm_left_ee_base_link")
+    rotation = hand.xmat.reshape(3, 3)
+
+    def in_hand(xpos):
+        return rotation.T @ (xpos - hand.xpos)
+
+    pad_geoms = [
         f"finger_{k}_left_collision_{i:02d}"
         for k in ("inner", "outer")
-        for i in range(4)
+        for i in range(3)
     ]
-    centroid = np.mean([data.geom(name).xpos for name in fingertip_geoms], axis=0)
-    np.testing.assert_allclose(data.site(LEFT_GRASP_SITE).xpos, centroid, atol=1e-3)
+    pads = np.mean([in_hand(data.geom(name).xpos) for name in pad_geoms], axis=0)
+    site = in_hand(data.site(LEFT_GRASP_SITE).xpos)
+    np.testing.assert_allclose(site - pads, GRASP_SITE_FROM_PADS, atol=1e-3)
 
 
 def test_spec_freezes_right_arm_and_lifter():

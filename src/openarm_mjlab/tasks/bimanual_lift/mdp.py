@@ -155,22 +155,22 @@ HELD_HIGH_RAISE = 0.08
 # along local -Z. Centering the shared tool exactly causes base contact.
 HELD_HIGH_TOOL_CLEARANCE = 0.008
 HELD_HIGH_RIGHT_Q = (
-    0.60144666,
-    0.74906976,
-    -0.66989157,
-    0.98381081,
-    0.95896037,
-    -0.25823608,
-    1.56930847,
+    0.60246558,
+    0.75225048,
+    -0.66857571,
+    0.98475830,
+    0.96090434,
+    -0.25577679,
+    1.57164615,
 )
 HELD_HIGH_LEFT_Q = (
-    -0.61281477,
-    -0.75918873,
-    0.70237430,
-    0.98381081,
-    -0.98149732,
-    0.26922589,
-    -1.56151126,
+    -0.61385148,
+    -0.76238191,
+    0.70107304,
+    0.98475830,
+    -0.98344231,
+    0.26678297,
+    -1.56387496,
 )
 # Also used by BIMANUAL_LIFT_HOME: zero arm action holds the reset pose.
 # Selected curriculum resets restore these exact angles after joint jitter;

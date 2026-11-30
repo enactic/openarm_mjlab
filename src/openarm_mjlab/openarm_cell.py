@@ -62,7 +62,7 @@ LEFT_JOINT4_HOME = _HOME_ANGLES["openarm_left_joint4"]
 LEFT_FINGER_HOME = _HOME_ANGLES["openarm_left_finger_joint1"]
 
 _FROZEN_JOINTS = (
-    "openarm_lifter_joint",
+    "openarm_cell_lifter_joint",
     *(f"openarm_right_joint{i}" for i in range(1, 8)),
     "openarm_right_finger_joint1",
     "openarm_right_finger_joint2",
@@ -73,21 +73,23 @@ _FROZEN_ACTUATORS = (
     "right_finger1_ctrl",
 )
 
-# Center of the left gripper opening (centroid of the 8 fingertip collision
-# geoms with the jaw closed, i.e. finger qpos 0), in the
-# openarm_left_ee_base_link frame. This is where a grasped object's center
+# Center of the left gripper opening with the jaw closed (finger qpos 0), in
+# the openarm_left_ee_base_link frame. This is where a grasped object's center
 # sits, so reach rewards target it instead of the wrist-mounted
 # left_ee_control_point site. Anchored to the closed jaw rather than to the
-# home pose, because home is the *open* jaw the episode starts from.
+# home pose, because home is the *open* jaw the episode starts from. The value
+# is the centroid of the 8 fingertip collision geoms in openarm-mujoco 2.3.0.
+# 3.0.0 splits the finger-base geom in two without moving the pad geoms
+# (_00 to _02), so the site keeps this value and is checked against the pads.
 LEFT_GRASP_SITE = "left_grasp_site"
 _LEFT_GRASP_SITE_POS = (-0.0039, 0.0, -0.1349)
 
 LEFT_FINGERTIP_GEOMS = r"finger_(inner|outer)_left_collision_.*"
 
-# The XML's collision class gives the fingertips condim=3 (no torsional
-# friction), so a pinched cube spins freely about the contact normal and slips
-# during transport. Mirror mjlab's YAM gripper: condim=6 with small torsional/
-# rolling friction and a softer solref. priority=2 outranks the Cell geoms
+# The XML's fingertip class gives the fingertips condim=4 with friction
+# (1, 0.01, 0.01), i.e. torsional but no rolling friction, and priority=1.
+# Mirror mjlab's YAM gripper instead: condim=6 with small torsional/rolling
+# friction and a softer solref. priority=2 outranks the Cell geoms
 # (priority=1) so these parameters govern fingertip contact pairs.
 FINGERTIP_COLLISION = CollisionCfg(
     geom_names_expr=(LEFT_FINGERTIP_GEOMS,),
